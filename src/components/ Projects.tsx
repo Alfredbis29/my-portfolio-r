@@ -1,46 +1,36 @@
-import { motion } from "framer-motion";
-
 const projects = [
   {
     title: "Cab4NGO",
     description: "Taxi service app with options for airport pickup, daily rental, and logistics support.",
     tech: "React, TypeScript, Tailwind",
-    link: "#"
+    link: "#",
   },
   {
     title: "Digital Services Marketplace",
-    description: "Platform for freelancers to sell design, writing, and coding services securely with escrow payments.",
+    description: "Platform for freelancers to sell services securely with escrow payments.",
     tech: "Next.js, NestJS, Prisma",
-    link: "#"
-  }
+    link: "#",
+  },
 ];
 
-export default function Projects() {
+const Projects = () => {
   return (
-    <section id="projects" className="py-20 max-w-6xl mx-auto px-6">
-      <h2 className="text-3xl font-bold mb-10 text-center">Projects</h2>
-      <div className="grid md:grid-cols-2 gap-8">
-        {projects.map((proj, index) => (
-          <motion.div
-            key={index}
-            whileHover={{ scale: 1.03 }}
-            className="p-6 rounded-xl shadow-lg bg-white dark:bg-gray-700"
-          >
-            <h3 className="text-2xl font-semibold mb-2">{proj.title}</h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-3">{proj.description}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-              <strong>Tech:</strong> {proj.tech}
-            </p>
-            <a
-              href={proj.link}
-              target="_blank"
-              className="text-blue-600 hover:underline"
-            >
+    <section className="px-10 py-20 bg-gray-800">
+      <h3 className="text-3xl font-bold mb-10 text-teal-400 text-center">Projects</h3>
+      <div className="grid md:grid-cols-2 gap-10">
+        {projects.map((p, i) => (
+          <div key={i} className="bg-gray-900 p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+            <h4 className="text-2xl font-bold text-teal-400 mb-2">{p.title}</h4>
+            <p className="text-gray-300 mb-4">{p.description}</p>
+            <p className="text-sm text-gray-400 mb-4">Tech: {p.tech}</p>
+            <a href={p.link} className="text-teal-400 hover:underline font-semibold">
               View Project →
             </a>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>
   );
-}
+};
+
+export default Projects;
